@@ -1,0 +1,9 @@
+{
+  "name": "Casa Rafael Hotel System",
+  "short_name": "Casa Rafael",
+  "description": "Hotel booking and billing management system",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#ffffff",
+  "theme_color": "#2d7a4f"
+}

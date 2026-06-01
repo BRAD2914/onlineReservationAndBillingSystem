@@ -1,0 +1,230 @@
+/* Custom Calendar Styling for Casa Rafael */
+/* Business Green Theme */
+
+/* Date Input Styling */
+input[type="date"],
+input[type="datetime-local"],
+input[type="month"],
+input[type="week"],
+input[type="time"] {
+    position: relative;
+    padding: 0.75rem;
+    border: 1px solid #e9ecef;
+    border-radius: 0.5rem;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    background: white;
+    color: #344767;
+}
+
+input[type="date"]:focus,
+input[type="datetime-local"]:focus,
+input[type="month"]:focus,
+input[type="week"]:focus,
+input[type="time"]:focus {
+    border-color: #2d7a4f;
+    box-shadow: 0 0 0 0.2rem rgba(45, 122, 79, 0.25);
+    outline: none;
+}
+
+/* Calendar Icon Color */
+input[type="date"]::-webkit-calendar-picker-indicator,
+input[type="datetime-local"]::-webkit-calendar-picker-indicator,
+input[type="month"]::-webkit-calendar-picker-indicator,
+input[type="week"]::-webkit-calendar-picker-indicator,
+input[type="time"]::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+    filter: invert(35%) sepia(45%) saturate(650%) hue-rotate(100deg) brightness(95%) contrast(90%);
+    padding: 0.25rem;
+    border-radius: 0.25rem;
+    transition: all 0.3s ease;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator:hover,
+input[type="datetime-local"]::-webkit-calendar-picker-indicator:hover,
+input[type="month"]::-webkit-calendar-picker-indicator:hover,
+input[type="week"]::-webkit-calendar-picker-indicator:hover,
+input[type="time"]::-webkit-calendar-picker-indicator:hover {
+    background: rgba(45, 122, 79, 0.1);
+}
+
+/* Firefox Calendar Icon */
+input[type="date"]::-moz-calendar-picker-indicator,
+input[type="datetime-local"]::-moz-calendar-picker-indicator {
+    cursor: pointer;
+    filter: invert(35%) sepia(45%) saturate(650%) hue-rotate(100deg) brightness(95%) contrast(90%);
+}
+
+/* Webkit Calendar Dropdown Styling */
+::-webkit-datetime-edit-fields-wrapper {
+    padding: 0;
+}
+
+::-webkit-datetime-edit-text {
+    color: #67748e;
+    padding: 0 0.25rem;
+}
+
+::-webkit-datetime-edit-month-field,
+::-webkit-datetime-edit-day-field,
+::-webkit-datetime-edit-year-field,
+::-webkit-datetime-edit-hour-field,
+::-webkit-datetime-edit-minute-field,
+::-webkit-datetime-edit-ampm-field {
+    color: #344767;
+    font-weight: 600;
+    padding: 0.125rem 0.25rem;
+    border-radius: 0.25rem;
+}
+
+::-webkit-datetime-edit-month-field:focus,
+::-webkit-datetime-edit-day-field:focus,
+::-webkit-datetime-edit-year-field:focus,
+::-webkit-datetime-edit-hour-field:focus,
+::-webkit-datetime-edit-minute-field:focus,
+::-webkit-datetime-edit-ampm-field:focus {
+    background: rgba(45, 122, 79, 0.1);
+    color: #2d7a4f;
+    outline: none;
+}
+
+/* Placeholder styling */
+input[type="date"]::-webkit-input-placeholder,
+input[type="datetime-local"]::-webkit-input-placeholder {
+    color: #67748e;
+    opacity: 0.7;
+}
+
+input[type="date"]::placeholder,
+input[type="datetime-local"]::placeholder {
+    color: #67748e;
+    opacity: 0.7;
+}
+
+/* Disabled state */
+input[type="date"]:disabled,
+input[type="datetime-local"]:disabled,
+input[type="month"]:disabled,
+input[type="week"]:disabled,
+input[type="time"]:disabled {
+    background: #f8f9fa;
+    color: #67748e;
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+/* Invalid state */
+input[type="date"]:invalid,
+input[type="datetime-local"]:invalid {
+    border-color: #dc3545;
+}
+
+input[type="date"]:invalid:focus,
+input[type="datetime-local"]:invalid:focus {
+    border-color: #dc3545;
+    box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.25);
+}
+
+/* Valid state */
+input[type="date"]:valid,
+input[type="datetime-local"]:valid {
+    border-color: #e9ecef;
+}
+
+input[type="date"]:valid:focus,
+input[type="datetime-local"]:valid:focus {
+    border-color: #2d7a4f;
+}
+
+/* Custom styling for date inputs in forms */
+.form-control[type="date"],
+.form-control[type="datetime-local"],
+.form-control[type="month"],
+.form-control[type="week"],
+.form-control[type="time"] {
+    height: auto;
+    min-height: 2.75rem;
+}
+
+/* Filter inputs specific styling */
+.filter-input[type="date"],
+.filter-input[type="datetime-local"] {
+    background: white;
+    cursor: pointer;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    input[type="date"],
+    input[type="datetime-local"],
+    input[type="month"],
+    input[type="week"],
+    input[type="time"] {
+        font-size: 16px; /* Prevents zoom on iOS */
+    }
+}
+
+/* Dark mode support (optional) */
+@media (prefers-color-scheme: dark) {
+    input[type="date"],
+    input[type="datetime-local"],
+    input[type="month"],
+    input[type="week"],
+    input[type="time"] {
+        background: #1a2332;
+        color: #e9ecef;
+        border-color: #344767;
+    }
+    
+    input[type="date"]:focus,
+    input[type="datetime-local"]:focus,
+    input[type="month"]:focus,
+    input[type="week"]:focus,
+    input[type="time"]:focus {
+        border-color: #43a047;
+        box-shadow: 0 0 0 0.2rem rgba(67, 160, 71, 0.25);
+    }
+}
+
+/* Animation for calendar popup */
+@keyframes calendarFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Additional styling for better UX */
+input[type="date"]:hover:not(:disabled),
+input[type="datetime-local"]:hover:not(:disabled),
+input[type="month"]:hover:not(:disabled),
+input[type="week"]:hover:not(:disabled),
+input[type="time"]:hover:not(:disabled) {
+    border-color: #2d7a4f;
+    background: rgba(45, 122, 79, 0.02);
+}
+
+/* Clear button styling (for browsers that support it) */
+input[type="date"]::-webkit-clear-button,
+input[type="datetime-local"]::-webkit-clear-button {
+    display: none;
+}
+
+/* Inner spin button (for time inputs) */
+input[type="time"]::-webkit-inner-spin-button {
+    display: none;
+}
+
+/* Custom focus ring */
+input[type="date"]:focus-visible,
+input[type="datetime-local"]:focus-visible,
+input[type="month"]:focus-visible,
+input[type="week"]:focus-visible,
+input[type="time"]:focus-visible {
+    outline: 2px solid #2d7a4f;
+    outline-offset: 2px;
+}

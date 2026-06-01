@@ -1,0 +1,103 @@
+services:
+  - type: web
+    name: casa-rafael
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: starter
+    region: singapore
+    branch: main
+    disk:
+      name: casa-rafael-storage
+      mountPath: /app/storage/app/public
+      sizeGB: 1
+    envVars:
+      - key: APP_NAME
+        value: "Casa Rafael"
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: "false"
+      - key: APP_URL
+        value: https://casarafaelbusiness.services
+      - key: APP_KEY
+        generateValue: true
+      - key: DB_CONNECTION
+        value: mysql
+      - key: DB_HOST
+        fromDatabase:
+          name: casa-rafael-db
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: casa-rafael-db
+          property: port
+      - key: DB_DATABASE
+        fromDatabase:
+          name: casa-rafael-db
+          property: database
+      - key: DB_USERNAME
+        fromDatabase:
+          name: casa-rafael-db
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: casa-rafael-db
+          property: password
+      - key: SESSION_DRIVER
+        value: database
+      - key: CACHE_STORE
+        value: database
+      - key: QUEUE_CONNECTION
+        value: database
+      - key: LOG_CHANNEL
+        value: stderr
+      - key: LOG_LEVEL
+        value: warning
+      - key: FILESYSTEM_DISK
+        value: local
+      # Set these manually in Render dashboard:
+      # BREVO_API_KEY, BREVO_SMTP_KEY, MAIL_USERNAME, MAIL_PASSWORD, MAIL_FROM_ADDRESS
+
+  - type: pserv
+    name: casa-rafael-worker
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: starter
+    region: singapore
+    branch: main
+    dockerCommand: php artisan queue:work --tries=3 --timeout=60 --sleep=3 --max-jobs=500 --max-time=3600
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: APP_KEY
+        fromService:
+          name: casa-rafael
+          type: web
+          envVarKey: APP_KEY
+      - key: DB_HOST
+        fromDatabase:
+          name: casa-rafael-db
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: casa-rafael-db
+          property: port
+      - key: DB_DATABASE
+        fromDatabase:
+          name: casa-rafael-db
+          property: database
+      - key: DB_USERNAME
+        fromDatabase:
+          name: casa-rafael-db
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: casa-rafael-db
+          property: password
+
+databases:
+  - name: casa-rafael-db
+    plan: starter
+    region: singapore
+    databaseName: casa_rafael
+    user: casa_rafael_user

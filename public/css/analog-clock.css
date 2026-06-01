@@ -1,0 +1,375 @@
+/* Analog Clock Styles - Perfect Vintage Design */
+.analog-clock {
+    width: 150px;
+    height: 150px;
+    border: 10px solid #2d5f3f;
+    border-radius: 50%;
+    position: relative;
+    background: radial-gradient(circle at 30% 30%, #ffffff 0%, #f8f8f8 50%, #ececec 100%);
+    box-shadow: 
+        0 15px 35px rgba(45, 95, 63, 0.3),
+        0 5px 15px rgba(0, 0, 0, 0.2),
+        inset 0 3px 8px rgba(255, 255, 255, 0.9),
+        inset 0 -3px 8px rgba(0, 0, 0, 0.15);
+    margin: 0 auto 15px;
+}
+
+/* Outer ring decoration */
+.analog-clock::before {
+    content: '';
+    position: absolute;
+    width: calc(100% - 20px);
+    height: calc(100% - 20px);
+    border: 3px solid #2d5f3f;
+    border-radius: 50%;
+    top: 10px;
+    left: 10px;
+    opacity: 0.25;
+    box-shadow: inset 0 0 5px rgba(45, 95, 63, 0.2);
+}
+
+/* Center dot */
+.analog-clock::after {
+    content: '';
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    background: radial-gradient(circle, #2d5f3f 0%, #1a3a26 100%);
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+    box-shadow: 
+        0 3px 6px rgba(0, 0, 0, 0.5),
+        inset 0 1px 2px rgba(255, 255, 255, 0.3);
+    border: 3px solid #4a7f5f;
+}
+
+/* Hour Markers - Perfect Vintage Style */
+.clock-number {
+    position: absolute;
+    font-size: 18px;
+    font-weight: 800;
+    color: #2d5f3f;
+    font-family: 'Georgia', 'Times New Roman', serif;
+    line-height: 1;
+    text-shadow: 
+        0 1px 3px rgba(255, 255, 255, 0.9),
+        0 -1px 1px rgba(0, 0, 0, 0.1);
+}
+
+.clock-number-12 { top: 18px; left: 50%; transform: translateX(-50%); }
+.clock-number-1 { top: 25px; right: 28px; }
+.clock-number-2 { top: 42px; right: 18px; }
+.clock-number-3 { right: 18px; top: 50%; transform: translateY(-50%); }
+.clock-number-4 { bottom: 42px; right: 18px; }
+.clock-number-5 { bottom: 25px; right: 28px; }
+.clock-number-6 { bottom: 18px; left: 50%; transform: translateX(-50%); }
+.clock-number-7 { bottom: 25px; left: 28px; }
+.clock-number-8 { bottom: 42px; left: 18px; }
+.clock-number-9 { left: 18px; top: 50%; transform: translateY(-50%); }
+.clock-number-10 { top: 42px; left: 15px; }
+.clock-number-11 { top: 25px; left: 25px; }
+
+/* Clock Hands - Perfect Vintage Style */
+.clock-hand {
+    position: absolute;
+    bottom: 50%;
+    left: 50%;
+    transform-origin: bottom center;
+    transition: transform 0.3s cubic-bezier(0.4, 0.0, 0.2, 1);
+}
+
+.hour-hand {
+    width: 8px;
+    height: 40px;
+    background: linear-gradient(180deg, #2d5f3f 0%, #1a3a26 100%);
+    margin-left: -4px;
+    z-index: 3;
+    border-radius: 4px 4px 0 0;
+    box-shadow: 
+        0 3px 8px rgba(0, 0, 0, 0.5),
+        inset 0 1px 2px rgba(255, 255, 255, 0.2);
+    border: 1.5px solid #4a7f5f;
+}
+
+.minute-hand {
+    width: 6px;
+    height: 55px;
+    background: linear-gradient(180deg, #2d5f3f 0%, #1a3a26 100%);
+    margin-left: -3px;
+    z-index: 4;
+    border-radius: 3px 3px 0 0;
+    box-shadow: 
+        0 3px 8px rgba(0, 0, 0, 0.5),
+        inset 0 1px 2px rgba(255, 255, 255, 0.2);
+    border: 1.5px solid #4a7f5f;
+}
+
+.second-hand {
+    width: 3px;
+    height: 60px;
+    background: linear-gradient(180deg, #d94444 0%, #a03333 100%);
+    margin-left: -1.5px;
+    z-index: 5;
+    border-radius: 2px 2px 0 0;
+    box-shadow: 0 2px 6px rgba(217, 68, 68, 0.6);
+}
+
+/* Clock Container Updates - Perfect Vintage Style */
+.world-clock-container {
+    background: linear-gradient(135deg, #f8f8f5 0%, #ffffff 100%);
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 
+        0 10px 30px rgba(0, 0, 0, 0.15),
+        0 5px 15px rgba(45, 95, 63, 0.1);
+    border: 2px solid #e5e5dc;
+}
+
+.clock-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 25px;
+}
+
+.clock-item {
+    text-align: center;
+    padding: 25px 20px;
+    background: linear-gradient(135deg, #ffffff 0%, #f5f5f2 100%);
+    border-radius: 16px;
+    border: 3px solid #d8d8cf;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 
+        0 5px 15px rgba(0, 0, 0, 0.1),
+        inset 0 1px 3px rgba(255, 255, 255, 0.8);
+    position: relative;
+    overflow: visible;
+}
+
+.clock-item::before {
+    content: '';
+    position: absolute;
+    top: -3px;
+    left: -3px;
+    right: -3px;
+    bottom: -3px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #2d5f3f 0%, #4a7f5f 100%);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    z-index: -1;
+}
+
+.clock-item:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 
+        0 15px 35px rgba(45, 95, 63, 0.25),
+        0 8px 20px rgba(0, 0, 0, 0.15);
+    border-color: #2d5f3f;
+}
+
+.clock-item:hover::before {
+    opacity: 0.15;
+}
+
+.clock-icon {
+    font-size: 32px;
+    color: #2d5f3f;
+    margin-bottom: 10px;
+    opacity: 0.9;
+    filter: drop-shadow(0 2px 4px rgba(45, 95, 63, 0.2));
+}
+
+.clock-label {
+    font-size: 13px;
+    font-weight: 800;
+    color: #2d5f3f;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+    font-family: 'Georgia', serif;
+    text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8);
+}
+
+.clock-digital-time {
+    font-size: 20px;
+    font-weight: 800;
+    color: #2d5f3f;
+    margin-top: 15px;
+    font-family: 'Georgia', 'Times New Roman', serif;
+    letter-spacing: 1px;
+    text-shadow: 0 1px 2px rgba(255, 255, 255, 0.5);
+}
+
+.clock-date {
+    font-size: 12px;
+    color: #5a7a6a;
+    margin-top: 6px;
+    font-weight: 600;
+    font-family: 'Georgia', serif;
+    letter-spacing: 0.5px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .analog-clock {
+        width: 130px;
+        height: 130px;
+        border-width: 8px;
+    }
+    
+    .analog-clock::before {
+        width: calc(100% - 16px);
+        height: calc(100% - 16px);
+        top: 8px;
+        left: 8px;
+    }
+    
+    .analog-clock::after {
+        width: 14px;
+        height: 14px;
+    }
+    
+    .clock-number {
+        font-size: 15px;
+    }
+    
+    .clock-number-12 { top: 15px; }
+    .clock-number-1 { top: 21px; right: 24px; }
+    .clock-number-2 { top: 36px; right: 15px; }
+    .clock-number-3 { right: 15px; }
+    .clock-number-4 { bottom: 36px; right: 15px; }
+    .clock-number-5 { bottom: 21px; right: 24px; }
+    .clock-number-6 { bottom: 15px; }
+    .clock-number-7 { bottom: 21px; left: 24px; }
+    .clock-number-8 { bottom: 36px; left: 15px; }
+    .clock-number-9 { left: 15px; }
+    .clock-number-10 { top: 36px; left: 13px; }
+    .clock-number-11 { top: 21px; left: 21px; }
+    
+    .hour-hand {
+        height: 34px;
+        width: 7px;
+        margin-left: -3.5px;
+    }
+    
+    .minute-hand {
+        height: 47px;
+        width: 5px;
+        margin-left: -2.5px;
+    }
+    
+    .second-hand {
+        height: 52px;
+        width: 2.5px;
+        margin-left: -1.25px;
+    }
+    
+    .clock-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+    
+    .clock-item {
+        padding: 20px 15px;
+    }
+    
+    .world-clock-container {
+        padding: 20px;
+    }
+    
+    .clock-digital-time {
+        font-size: 17px;
+    }
+    
+    .clock-icon {
+        font-size: 28px;
+    }
+}
+
+@media (max-width: 480px) {
+    .analog-clock {
+        width: 110px;
+        height: 110px;
+        border-width: 7px;
+    }
+    
+    .analog-clock::before {
+        width: calc(100% - 14px);
+        height: calc(100% - 14px);
+        top: 7px;
+        left: 7px;
+    }
+    
+    .analog-clock::after {
+        width: 12px;
+        height: 12px;
+    }
+    
+    .clock-number {
+        font-size: 13px;
+    }
+    
+    .clock-number-12 { top: 12px; }
+    .clock-number-1 { top: 18px; right: 20px; }
+    .clock-number-2 { top: 30px; right: 12px; }
+    .clock-number-3 { right: 12px; }
+    .clock-number-4 { bottom: 30px; right: 12px; }
+    .clock-number-5 { bottom: 18px; right: 20px; }
+    .clock-number-6 { bottom: 12px; }
+    .clock-number-7 { bottom: 18px; left: 20px; }
+    .clock-number-8 { bottom: 30px; left: 12px; }
+    .clock-number-9 { left: 12px; }
+    .clock-number-10 { top: 30px; left: 10px; }
+    .clock-number-11 { top: 18px; left: 18px; }
+    
+    .hour-hand {
+        height: 28px;
+        width: 6px;
+        margin-left: -3px;
+    }
+    
+    .minute-hand {
+        height: 40px;
+        width: 4px;
+        margin-left: -2px;
+    }
+    
+    .second-hand {
+        height: 44px;
+        width: 2px;
+        margin-left: -1px;
+    }
+    
+    .clock-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+    
+    .clock-digital-time {
+        font-size: 16px;
+    }
+    
+    .clock-date {
+        font-size: 11px;
+    }
+    
+    .clock-icon {
+        font-size: 24px;
+    }
+    
+    .clock-label {
+        font-size: 11px;
+        letter-spacing: 1.5px;
+    }
+    
+    .world-clock-container {
+        padding: 18px;
+    }
+    
+    .clock-item {
+        padding: 18px 12px;
+    }
+}

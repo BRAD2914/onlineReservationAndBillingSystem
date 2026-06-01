@@ -1,0 +1,324 @@
+/* Custom Dropdown/Select Styling for Casa Rafael */
+/* Business Green Theme */
+
+/* Base Select Styling - Higher Specificity */
+select,
+.form-select,
+.form-control[type="select"],
+select.form-control,
+input[type="select"] {
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    -moz-appearance: none !important;
+    background-color: white !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%232d7a4f' d='M6 9L1 4h10z'/%3E%3C/svg%3E") !important;
+    background-repeat: no-repeat !important;
+    background-position: right 0.75rem center !important;
+    background-size: 12px 12px !important;
+    padding: 0.75rem 2.5rem 0.75rem 0.75rem !important;
+    border: 1px solid #e9ecef !important;
+    border-radius: 0.5rem !important;
+    font-size: 1rem;
+    font-weight: 500;
+    color: #344767 !important;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    line-height: 1.5;
+}
+
+/* Focus State - Override Browser Default */
+select:focus,
+.form-select:focus,
+select.form-control:focus {
+    border-color: #2d7a4f !important;
+    box-shadow: 0 0 0 0.2rem rgba(45, 122, 79, 0.25) !important;
+    outline: none !important;
+    background-color: white !important;
+}
+
+/* Hover State */
+select:hover:not(:disabled),
+.form-select:hover:not(:disabled) {
+    border-color: #2d7a4f !important;
+    background-color: rgba(45, 122, 79, 0.02) !important;
+}
+
+/* Option Styling - Force Green Selection */
+select option {
+    padding: 0.75rem !important;
+    background-color: white !important;
+    color: #344767 !important;
+    font-weight: 500;
+}
+
+/* Selected/Highlighted Option - Override Blue */
+select option:checked,
+select option:hover,
+select option:focus,
+select option[selected] {
+    background: #2d7a4f !important;
+    background-color: #2d7a4f !important;
+    color: white !important;
+    font-weight: 600 !important;
+}
+
+/* Firefox specific */
+@-moz-document url-prefix() {
+    select option:checked {
+        background: linear-gradient(#2d7a4f, #2d7a4f) !important;
+        background-color: #2d7a4f !important;
+        color: white !important;
+    }
+}
+
+/* Webkit/Chrome specific */
+select option:checked {
+    background: #2d7a4f linear-gradient(0deg, #2d7a4f 0%, #2d7a4f 100%) !important;
+}
+
+/* Remove default blue highlight in Chrome */
+select:focus option:checked {
+    background: #2d7a4f !important;
+    color: white !important;
+}
+
+select option:not(:checked) {
+    background-color: white !important;
+    color: #344767 !important;
+}
+
+select option:disabled {
+    color: #cbd5e1;
+    background-color: #f8f9fa;
+}
+
+/* Optgroup Styling */
+select optgroup {
+    font-weight: 700;
+    color: #2d7a4f;
+    font-style: normal;
+    background-color: #f8f9fa;
+}
+
+/* Multiple Select */
+select[multiple] {
+    padding: 0.5rem;
+    background-image: none;
+}
+
+select[multiple] option {
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.25rem;
+    margin: 0.125rem 0;
+}
+
+/* Size Variants */
+select.select-sm,
+.form-select-sm {
+    padding: 0.5rem 2rem 0.5rem 0.5rem;
+    font-size: 0.875rem;
+    background-size: 10px 10px;
+    background-position: right 0.5rem center;
+}
+
+select.select-lg,
+.form-select-lg {
+    padding: 1rem 3rem 1rem 1rem;
+    font-size: 1.125rem;
+    background-size: 14px 14px;
+    background-position: right 1rem center;
+}
+
+/* Filter Input Specific */
+.filter-input[type="select"],
+.filter-input select {
+    min-height: 2.75rem;
+}
+
+/* Custom Dropdown Container */
+.custom-select-wrapper {
+    position: relative;
+    display: inline-block;
+    width: 100%;
+}
+
+.custom-select-wrapper::after {
+    content: '';
+    position: absolute;
+    right: 0.75rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 0;
+    height: 0;
+    border-left: 6px solid transparent;
+    border-right: 6px solid transparent;
+    border-top: 6px solid #2d7a4f;
+    pointer-events: none;
+    transition: all 0.3s ease;
+}
+
+.custom-select-wrapper:hover::after {
+    border-top-color: #1e5a37;
+}
+
+.custom-select-wrapper select {
+    width: 100%;
+}
+
+/* Dropdown Animation */
+@keyframes dropdownSlide {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+select:focus {
+    animation: dropdownSlide 0.2s ease;
+}
+
+/* Custom Scrollbar for Dropdown (Webkit) */
+select::-webkit-scrollbar {
+    width: 8px;
+}
+
+select::-webkit-scrollbar-track {
+    background: #f8f9fa;
+    border-radius: 4px;
+}
+
+select::-webkit-scrollbar-thumb {
+    background: #2d7a4f;
+    border-radius: 4px;
+}
+
+select::-webkit-scrollbar-thumb:hover {
+    background: #1e5a37;
+}
+
+/* Firefox Scrollbar */
+select {
+    scrollbar-width: thin;
+    scrollbar-color: #2d7a4f #f8f9fa;
+}
+
+/* Placeholder-like styling for empty select */
+select[value=""],
+select:invalid {
+    color: #67748e;
+}
+
+select[value=""]:focus,
+select:invalid:focus {
+    color: #344767;
+}
+
+/* Icon in Select (for special cases) */
+select.select-with-icon {
+    padding-left: 2.5rem;
+    background-position: left 0.75rem center, right 0.75rem center;
+    background-size: 16px 16px, 12px 12px;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    select,
+    .form-select {
+        font-size: 16px; /* Prevents zoom on iOS */
+        padding: 0.875rem 2.5rem 0.875rem 0.875rem;
+    }
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+    select,
+    .form-select {
+        background-color: #1a2332;
+        color: #e9ecef;
+        border-color: #344767;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%2343a047' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+    }
+    
+    select:focus,
+    .form-select:focus {
+        border-color: #43a047;
+        box-shadow: 0 0 0 0.2rem rgba(67, 160, 71, 0.25);
+    }
+    
+    select option {
+        background-color: #1a2332;
+        color: #e9ecef;
+    }
+}
+
+/* Bootstrap Override */
+.form-select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%232d7a4f' d='M6 9L1 4h10z'/%3E%3C/svg%3E") !important;
+}
+
+.form-select:focus {
+    border-color: #2d7a4f !important;
+    box-shadow: 0 0 0 0.2rem rgba(45, 122, 79, 0.25) !important;
+}
+
+/* Custom Select2 Styling (if used) */
+.select2-container--default .select2-selection--single {
+    border: 1px solid #e9ecef;
+    border-radius: 0.5rem;
+    height: auto;
+    padding: 0.75rem;
+}
+
+.select2-container--default .select2-selection--single:focus,
+.select2-container--default.select2-container--open .select2-selection--single {
+    border-color: #2d7a4f;
+    box-shadow: 0 0 0 0.2rem rgba(45, 122, 79, 0.25);
+}
+
+.select2-container--default .select2-results__option--highlighted[aria-selected] {
+    background-color: #2d7a4f;
+}
+
+.select2-container--default .select2-results__option[aria-selected=true] {
+    background-color: rgba(45, 122, 79, 0.1);
+    color: #2d7a4f;
+}
+
+/* Smooth Transitions */
+select,
+.form-select,
+select option {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Focus Ring */
+select:focus-visible,
+.form-select:focus-visible {
+    outline: 2px solid #2d7a4f;
+    outline-offset: 2px;
+}
+
+/* Loading State */
+select.loading {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath fill='%232d7a4f' d='M8 0a8 8 0 1 0 8 8A8 8 0 0 0 8 0zm0 14a6 6 0 1 1 6-6 6 6 0 0 1-6 6z' opacity='0.3'/%3E%3Cpath fill='%232d7a4f' d='M8 2a6 6 0 0 1 6 6h2a8 8 0 0 0-8-8z'%3E%3CanimateTransform attributeName='transform' type='rotate' from='0 8 8' to='360 8 8' dur='1s' repeatCount='indefinite'/%3E%3C/path%3E%3C/svg%3E");
+    background-size: 16px 16px;
+    pointer-events: none;
+}
+
+/* Success State */
+select.is-valid,
+.form-select.is-valid {
+    border-color: #43a047;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%2343a047' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+}
+
+/* Error State */
+select.is-invalid,
+.form-select.is-invalid {
+    border-color: #dc3545;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23dc3545' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+}
